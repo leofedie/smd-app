@@ -14,3 +14,4 @@ class Transaction:
     description: str
     category: str
     amount: Decimal
+    id: int | None = None
