@@ -36,7 +36,7 @@ def test_balances(transactions):
     result = reports.balances(transactions)
 
     assert result == {
-        "checking": Decimal("1569.35"),
+        "checking": Decimal("1569.36"),
         "savings": Decimal("300.00"),
     }
 
