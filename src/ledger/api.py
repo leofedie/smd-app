@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from ledger import db, reports, storage
+from ledger import db, reports, settings, storage
 
 
 @asynccontextmanager
@@ -23,10 +23,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="ledger", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5500",
-        "http://127.0.0.1:5500",
-    ],
+    allow_origins=settings.CORS_ORIGINS,
     allow_methods=["GET", "POST", "DELETE"],
     allow_headers=["Content-Type"],
 )
