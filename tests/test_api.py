@@ -103,3 +103,37 @@ def test_delete_a_transaction(client):
 
     response = client.delete("/api/transactions/1")
     assert response.status_code == 404
+
+
+def test_cors_allowed_origin(client):
+    response = client.get(
+        "/api/accounts",
+        headers={"Origin": "http://localhost:5500"},
+    )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == ("http://localhost:5500")
+
+
+def test_cors_disallowed_origin(client):
+    response = client.get(
+        "/api/accounts",
+        headers={"Origin": "http://example.com"},
+    )
+
+    assert "access-control-allow-origin" not in response.headers
+
+
+def test_cors_preflight(client):
+    response = client.options(
+        "/api/transactions",
+        headers={
+            "Origin": "http://localhost:5500",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "Content-Type",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == ("http://localhost:5500")
+    assert "POST" in response.headers["access-control-allow-methods"]
